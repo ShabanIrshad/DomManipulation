@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./styles.css">
+    <title>DOM Manipulation</title>
+</head>
+<body>
+    <main>
+        <p class="heading">Counter Using HTML</p>
+        <div class="container">
+           <u> <p >Your current count is : <b id="count">1</b></p></u>
+        </div>
+        <div class="error-container">
+            <p style="color:red">Error : can not go below 0</p>
+        </div>
+        <div class="button-container">
+            <button id="decrement-btn">Decrement</button>
+             <button id="increment-btn">Increment</button>
+              <button id='clear-btn'>Clear</button>
+        </div>
+    </main>
+    <script>
+        const countElement=document.getElementById('count');
+        const error=document.querySelector('.error-container');
+        const incrementBtn=document.getElementById('increment-btn');
+        const decrementBtn=document.getElementById('decrement-btn');
+        const clearBtn=document.getElementById('clear-btn');
+        let count=1;
+        document.addEventListener("DOMContentLoaded",()=>{
+            error.style.display='none';
+        })
+        incrementBtn.addEventListener('click',incrementCount);
+        decrementBtn.addEventListener('click',decrementCount);
+        clearBtn.addEventListener('click',clearCount);
+        function incrementCount(){
+            count++;
+            if(count>0){
+                error.style.display='none';
+                decrementBtn.disabled=false;
+            }
+            
+            countElement.textContent=count;
+            clearBtn.style.display='inline-block';
+        }
+        function decrementCount(){
+            if(count<=0){
+                clearBtn.style.display='none';
+                decrementBtn.disabled=true;
+                error.style.display='inline-block';
+            }else{
+                count--;
+            countElement.textContent=count;
+            }
+            
+            
+        }
+        function clearCount(){
+            count=0;
+            countElement.textContent=count;
+            clearBtn.style.display='none';
+        }
+    </script>
+</body>
+</html>
